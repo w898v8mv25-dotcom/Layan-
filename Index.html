@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المسؤولية الاجتماعية والاقتصادية في استراتيجيات إيرادات الطيران | MIS404</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon: #5b1627;
+      --maroon-dark: #3e0d19;
+      --gold: #b88c3a;
+      --gold-soft: #e6d5b3;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #1e1b18;
+      --muted: #5c554f;
+      --border: #e6dfd5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+    }
+
+    .topbar {
+      background: var(--maroon-dark);
+      color: #f6efe4;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .topbar span.tag {
+      border: 1px solid rgba(230, 213, 179, 0.45);
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 65%, #752035 100%);
+      color: #fff;
+      padding: 3.5rem 1.5rem 3rem;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 780px;
+      color: #f2e8dc;
+      font-size: 1.02rem;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(230, 213, 179, 0.28);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .meta-box small {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-box strong {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.7rem 0;
+    }
+
+    .nav-inner a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .nav-inner a:hover,
+    .nav-inner a.active {
+      background: var(--maroon);
+      color: #fff;
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      margin-bottom: 1.5rem;
+    }
+
+    .sec-head .kicker {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.55rem;
+      color: var(--maroon-dark);
+      margin-top: 0.15rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: 0 4px 16px rgba(30, 27, 24, 0.04);
+    }
+
+    .card h3 {
+      color: var(--maroon);
+      font-size: 1.12rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card ul {
+      padding-right: 1.15rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card li { margin-bottom: 0.4rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      border: 1px solid var(--maroon);
+      background: #fff;
+      color: var(--maroon);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.active,
+    .btn:hover {
+      background: var(--maroon);
+      color: #fff;
+    }
+
+    .diagram-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .detail-panel {
+      margin-top: 1rem;
+      background: #fdf9f2;
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      color: var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--maroon);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .critique-box {
+      background: linear-gradient(180deg, #fff 0%, #fcf8f1 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    footer {
+      background: var(--maroon-dark);
+      color: #e6d5b3;
+      text-align: center;
+      padding: 1.6rem 1rem;
+      font-size: 0.88rem;
+      line-height: 1.9;
+    }
+
+    footer .author {
+      margin-top: 0.35rem;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>MIS404 · نظم المعلومات الاستراتيجية</div>
+    <span class="tag">تحليل بيانات الطيران والطلب</span>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <h1>استغلال بيانات التكاليف والإيرادات في الطيران بين الكفاءة الاقتصادية والمسؤولية الاجتماعية</h1>
+      <p>
+        عرض تحليلي وتفاعلي يربط بين مفاهيم نظم المعلومات الاستراتيجية ومكانة البيانات في صناعة القرار المؤسسي،
+        عبر تكامل ملفّي غوغل والطيران والأبعاد التنظيمية والمعرفية (Cognitive).
+      </p>
+      <div class="meta-strip">
+        <div class="meta-box">
+          <small>الإطار المرجعي</small>
+          <strong>Aviation Revenue Strategy + Google</strong>
+        </div>
+        <div class="meta-box">
+          <small>المحور المعرفي</small>
+          <strong>البعد التنظيمي والإدراكي (Cognitive)</strong>
+        </div>
+        <div class="meta-box">
+          <small>المخرج المطلوب</small>
+          <strong>مادة مركبة تشاركية + مخطط مفاهيمي</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav">
+    <div class="container nav-inner">
+      <a href="#overview" class="active">الربط الاستراتيجي</a>
+      <a href="#data-impact">بنية البيانات والتنبؤ</a>
+      <a href="#diagram">المخطط المفاهيمي</a>
+      <a href="#use-cases">حالات التكامل</a>
+      <a href="#critique">المسؤولية والحدود</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="overview">
+      <div class="sec-head">
+        <span class="kicker">01 · الإطار العام</span>
+        <h2>الربط بين نظم المعلومات الاستراتيجية ومكانة البيانات</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>منظومة الطيران وإدارة الإيرادات</h3>
+          <ul>
+            <li>بيانات الحجوزات والتذاكر (PSS) وسعة الرحلات ومعدلات الإشغال.</li>
+            <li>الجداول الموسمية، تكاليف التشغيل، وبيانات الولاء (CRM).</li>
+            <li>التركيز التقليدي على تعظيم العائد لكل مقعد (RASM) وضبط التكلفة.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>منظومة غوغل وسلوك الطلب</h3>
+          <ul>
+            <li>مؤشرات البحث (Search / Trends) والاهتمامات الموسمية المبكرة.</li>
+            <li>بيانات المواقع والتنقل (Maps) ومحتوى الاهتمام (YouTube).</li>
+            <li>إشارات الحملات (Ads) والتحليلات (Analytics) لقياس نية السفر.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="data-impact">
+      <div class="sec-head">
+        <span class="kicker">02 · التحليل المنهجي</span>
+        <h2>كيف توجه البيانات الاستراتيجية بعيداً عن الاجتهاد الفردي؟</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>أثر بنية البيانات</h3>
+          <p>
+            توحيد البيانات عبر منصة مؤسسية (ETL، جودة البيانات، النمذجة، والحوكمة) يمنع جزر المعلومات
+            بين التسعير والتشغيل، ويجعل المقارنة بين التكلفة والطلب قابلة للقياس.
+          </p>
+        </div>
+        <div class="card">
+          <h3>خوارزميات التنبؤ</h3>
+          <p>
+            الانتقال من التحليلات الوصفية (ماذا حدث؟) إلى التنبؤية والتوجيهية (ماذا سيحدث وماذا نفعل؟)
+            يقلل الاعتماد على حدس المديرين في مواسم الذروة والركود.
+          </p>
+        </div>
+        <div class="card">
+          <h3>نظم التقارير والقرار</h3>
+          <p>
+            لوحات المؤشرات الموحدة تربط هامش الربح بالانبعاثات والخدمة، مما يرفع سرعة الاستجابة
+            ويُخضع القرار للمراجعة المؤسسية لا للمزاج الفردي.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagram">
+      <div class="sec-head">
+        <span class="kicker">03 · المخطط المفاهيمي</span>
+        <h2>العلاقة بين جمع البيانات وتحليلها والأبعاد التنظيمية وصنع القرار</h2>
+      </div>
+
+      <div class="controls" role="group" aria-label="تصفية طبقات المخطط">
+        <button class="btn active" data-layer="all">عرض المخطط الكامل</button>
+        <button class="btn" data-layer="ingest">التكامل والبيانات</button>
+        <button class="btn" data-layer="ai">التحليل والتنبؤ</button>
+        <button class="btn" data-layer="cognitive">البعد المعرفي والقرار</button>
+      </div>
+
+      <div class="diagram-wrap">
+        <svg id="conceptSvg" viewBox="0 0 1040 430" width="100%" aria-label="مخطط مفاهيمي لتكامل البيانات والقرار الاستراتيجي">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b1627" />
+            </marker>
+          </defs>
+
+          <g class="node" data-group="ingest" onclick="selectNode('sources')">
+            <rect x="780" y="35" width="230" height="150" rx="12" fill="#fff" stroke="#5b1627" stroke-width="2" />
+            <rect x="780" y="35" width="230" height="38" rx="12" fill="#5b1627" />
+            <text x="895" y="60" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">بيانات الطيران والتكاليف</text>
+            <text x="895" y="102" fill="#3e0d19" font-size="13" text-anchor="middle">PSS · السعة · CRM · التشغيل</text>
+            <text x="895" y="132" fill="#5c554f" font-size="12" text-anchor="middle">الإيرادات، الأسعار، المواسم</text>
+          </g>
+
+          <g class="node" data-group="ingest" onclick="selectNode('google')">
+            <rect x="780" y="225" width="230" height="150" rx="12" fill="#fff" stroke="#b88c3a" stroke-width="2" />
+            <rect x="780" y="225" width="230" height="38" rx="12" fill="#3e0d19" />
+            <text x="895" y="250" fill="#e6d5b3" font-size="14" font-weight="700" text-anchor="middle">إشارات غوغل والطلب</text>
+            <text x="895" y="292" fill="#3e0d19" font-size="13" text-anchor="middle">Search · Trends · Maps</text>
+            <text x="895" y="322" fill="#5c554f" font-size="12" text-anchor="middle">YouTube · Ads · Analytics</text>
+          </g>
+
+          <g class="node" data-group="ingest" onclick="selectNode('lake')">
+            <rect x="520" y="95" width="200" height="220" rx="12" fill="#fdf9f2" stroke="#5b1627" stroke-width="2" />
+            <text x="620" y="132" fill="#5b1627" font-size="14" font-weight="700" text-anchor="middle">منصة التكامل والحوكمة</text>
+            <text x="620" y="172" fill="#1e1b18" font-size="12.5" text-anchor="middle">• ETL وتوحيد البنية</text>
+            <text x="620" y="204" fill="#1e1b18" font-size="12.5" text-anchor="middle">• جودة البيانات</text>
+            <text x="620" y="236" fill="#1e1b18" font-size="12.5" text-anchor="middle">• حوكمة وأخلاقيات</text>
+            <text x="620" y="274" fill="#5c554f" font-size="11.5" text-anchor="middle">أساس موثوق للمقارنة</text>
+          </g>
+
+          <g class="node" data-group="ai" onclick="selectNode('analytics')">
+            <rect x="275" y="95" width="190" height="220" rx="12" fill="#fff" stroke="#b88c3a" stroke-width="2" />
+            <text x="370" y="132" fill="#3e0d19" font-size="14" font-weight="700" text-anchor="middle">التحليل والتنبؤ</text>
+            <text x="370" y="175" fill="#1e1b18" font-size="12.5" text-anchor="middle">• وصفي (ما حدث)</text>
+            <text x="370" y="207" fill="#1e1b18" font-size="12.5" text-anchor="middle">• تنبؤي (ما سيحدث)</text>
+            <text x="370" y="239" fill="#1e1b18" font-size="12.5" text-anchor="middle">• توجيهي (البدائل المثلى)</text>
+            <text x="370" y="274" fill="#5c554f" font-size="11.5" text-anchor="middle">تقارير تقلل التحيز الفردي</text>
+          </g>
+
+          <g class="node" data-group="cognitive" onclick="selectNode('decision')">
+            <rect x="30" y="65" width="195" height="280" rx="12" fill="#5b1627" stroke="#b88c3a" stroke-width="2.5" />
+            <text x="127" y="105" fill="#e6d5b3" font-size="14" font-weight="700" text-anchor="middle">البعد المعرفي والقرار</text>
+            <text x="127" y="150" fill="#fff" font-size="12.5" text-anchor="middle">• الإدراك التنظيمي (Cognitive)</text>
+            <text x="127" y="185" fill="#fff" font-size="12.5" text-anchor="middle">• ثقافة قائمة على الأدلة</text>
+            <text x="127" y="220" fill="#fff" font-size="12.5" text-anchor="middle">• مواءمة التكلفة والإيراد</text>
+            <text x="127" y="260" fill="#e6d5b3" font-size="12" text-anchor="middle">المسؤولية الاجتماعية</text>
+            <text x="127" y="288" fill="#e6d5b3" font-size="12" text-anchor="middle">والاقتصادية المستدامة</text>
+          </g>
+
+          <line x1="780" y1="125" x2="728" y2="175" stroke="#5b1627" stroke-width="2.2" marker-end="url(#arrow)" />
+          <line x1="780" y1="295" x2="728" y2="235" stroke="#5b1627" stroke-width="2.2" marker-end="url(#arrow)" />
+          <line x1="520" y1="205" x2="473" y2="205" stroke="#5b1627" stroke-width="2.2" marker-end="url(#arrow)" />
+          <line x1="275" y1="205" x2="233" y2="205" stroke="#5b1627" stroke-width="2.2" marker-end="url(#arrow)" />
+        </svg>
+      </div>
+
+      <div id="nodeDetail" class="detail-panel">
+        <strong>تفصيل العقدة:</strong> اضغط على أي مربع في المخطط لعرض أثره في توجيه القرار الاستراتيجي.
+      </div>
+    </section>
+
+    <section id="use-cases">
+      <div class="sec-head">
+        <span class="kicker">04 · التطبيق العملي</span>
+        <h2>أمثلة التكامل بين غوغل وإدارة إيرادات الطيران</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>حالة الاستخدام</th>
+            <th>آلية التكامل</th>
+            <th>الأثر الاقتصادي والاجتماعي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>التنبؤ بالطلب</td>
+            <td>دمج اتجاهات البحث على غوغل مع بيانات الحجوزات التاريخية.</td>
+            <td>تخطيط أدق للسعة وتقليل الرحلات شبه الفارغة أو الهدر التشغيلي.</td>
+          </tr>
+          <tr>
+            <td>التسعير الديناميكي</td>
+            <td>مواءمة مؤشر الاهتمام مع تكلفة المقعد والمرونة الموسمية.</td>
+            <td>حماية هامش الربح مع إتاحة شرائح سعرية عادلة ومفهومة.</td>
+          </tr>
+          <tr>
+            <td>استهداف المسافرين</td>
+            <td>ربط الاهتمام والموقع الجغرافي بعروض المسارات المباشرة.</td>
+            <td>رفع رضا المسافر وتقليل التحويلات غير الضرورية.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="critique">
+      <div class="sec-head">
+        <span class="kicker">05 · المسؤولية والحدود</span>
+        <h2>المسؤولية الاجتماعية والاقتصادية وحدود الاعتماد على البيانات</h2>
+      </div>
+      <div class="critique-box">
+        <p>
+          الاعتماد المفرط على خوارزميات التسعير دون حوكمة قد يرفع الإيراد قصير الأجل على حساب الثقة المجتمعية
+          (مثل قفزات الأسعار وقت الطوارئ أو الكوارث). لذلك، تصبح <strong>البيانات</strong> أداة استراتيجية حقيقية
+          فقط عندما يقترن التحليل التنبؤي ببعد <strong>Cognitive</strong> أخلاقي يوازن بين: (1) الكفاءة المالية
+          وتغطية التكاليف، (2) العدالة السعرية والشفافية للمسافر، و(3) الاستدامة البيئية عبر تحسين معامل الحمولة.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>MIS404 · Aviation Revenue Strategy &amp; Decision Intelligence</div>
+    <div class="author">By Dr. Layan</div>
+  </footer>
+
+  <script>
+    const notes = {
+      sources: 'بيانات الطيران والتكاليف: تمثل العمود الفقري لقياس العائد الحقيقي (RASM/CASM) قبل أي توسع سعري.',
+      google: 'إشارات غوغل والطلب: تكشف التحولات المبكرة في نية السفر قبل أن تظهر في الحجوزات المؤكدة.',
+      lake: 'منصة التكامل والحوكمة: تمنع تضارب التقارير وتضمن سلامة البيانات ومراعاة الخصوصية.',
+      analytics: 'التحليل والتنبؤ: يحول السجلات التاريخية إلى سيناريوهات احتمالية تقلل انحياز التأكيد لدى القيادات.',
+      decision: 'البعد المعرفي والقرار: يربط الأرقام بالمسؤولية الاجتماعية والعدالة الاقتصادية لضمان استدامة الميزة التنافسية.'
+    };
+
+    function selectNode(key) {
+      document.getElementById('nodeDetail').innerHTML =
+        `<strong>تحليل العقدة:</strong> ${notes[key]}`;
+    }
+
+    document.querySelectorAll('.controls .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.controls .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const layer = btn.dataset.layer;
+        document.querySelectorAll('#conceptSvg .node').forEach(node => {
+          const match = layer === 'all' || node.dataset.group === layer;
+          node.style.opacity = match ? '1' : '0.22';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
